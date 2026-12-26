@@ -32,7 +32,8 @@ jobs:
 
       - name: Add libogg and libtheora
         run: |
-          cd engine/dependencies/android
+          # the game builds its own copy of the engine, so the libraries go there
+          cd mania/dependencies/RSDKv5/dependencies/android
           mkdir -p libogg libtheora
           curl -fL https://downloads.xiph.org/releases/ogg/libogg-1.3.5.tar.gz | tar xz -C libogg --strip-components=1
           curl -fL https://downloads.xiph.org/releases/theora/libtheora-1.1.1.tar.bz2 | tar xj -C libtheora --strip-components=1
