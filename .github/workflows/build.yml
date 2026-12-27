@@ -48,15 +48,15 @@ jobs:
           # pace frames with the engine's 60 fps timer only
           old = "SwappyGL_swap(display, surface)"
           assert s.count(old) == 1
-          s = s.replace(old, "eglSwapBuffers(display, surface)")
+          s = s.replace(old, "(eglSwapInterval(display, 0), eglSwapBuffers(display, surface))")
 
-          # stop small delays from adding up
+          # catch up after late frames instead of losing the time
           old = "lastFrame = std::chrono::steady_clock::now();"
           assert s.count(old) == 1
           s = s.replace(old, """auto now    = std::chrono::steady_clock::now();
               auto period = std::chrono::duration_cast<std::chrono::steady_clock::duration>(targetFreq);
               lastFrame += period;
-              if (lastFrame + period < now)
+              if (lastFrame + period * 4 < now)
                   lastFrame = now;""")
           open(p, "w", encoding="utf-8").write(s)
           PY
